@@ -1,0 +1,31 @@
+warn("Listening")
+local mt = getrawmetatable(game)
+local nc = mt.__namecall
+local count = 0
+setreadonly(mt, false)
+
+game:GetService("Workspace").EntityModels.Towers.ChildAdded:Connect(function(unit)
+    repeat wait() until unit:FindFirstChild("BillboardPart")
+    if unit:FindFirstChild("Keberapa") == nil then
+        local tmb = Instance.new("IntValue")
+        tmb.Name = "Keberapa"
+        tmb.Parent = unit
+        tmb.Value = count
+    end
+end)
+
+mt.__namecall = function(self, ...)
+    local args = {...}
+    local method = getnamecallmethod()
+
+    if (method == "FireServer" and self.Name == "PlayerPlaceTower") then
+        count = count + 1
+        appendfile("UTD Set.txt", "\nspawn(\""..args[1].."\", CFrame.new(".. tostring(args[2]).."))")
+    elseif (method == "FireServer" and self.Name == "PlayerUpgradeTower") then
+        appendfile("UTD Set.txt", "\nupgrade("..game.Workspace.EntityModels.Towers[args[1]].Keberapa.Value.. ")")
+     end
+    
+    return nc(self, ...)
+end
+
+setreadonly(mt, true)

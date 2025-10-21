@@ -1,0 +1,77 @@
+local PS = game.Players
+local plr = PS.LocalPlayer
+local connection
+local mark = 0
+
+local function upgrade(Special, Level)
+	for i,v in pairs(game:GetService("Workspace").EntityModels.Towers:GetChildren()) do
+		if v:FindFirstChild(Special) and v.Head.TowerGui.Stars[Level].Visible == false then
+		repeat wait()
+		game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerUpgradeTower:FireServer(v.Name)
+		until v.Head.TowerGui.Stars[Level].Visible == true
+end
+end
+end
+
+local function place(Slot, Location, Temp)
+    if Temp == true then
+    connection = game:GetService("Workspace").EntityModels.Towers.ChildAdded:Connect(function(child)
+		mark = mark + 1
+warn(child)
+	local tanda = Instance.new("StringValue")
+	tanda.Name = "Temp".. mark
+	tanda.Parent = child
+end)
+end
+	game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerPlaceTower:FireServer(Slot, Location)
+	wait(1)
+	connection:Disconnect()
+end
+
+local function sell(Special)
+    for i,v in pairs(game:GetService("Workspace").EntityModels.Towers:GetChildren()) do
+        if v:FindFirstChild(Special) then
+game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerSellTower:FireServer(v.Name)
+end
+end
+end
+
+place(2, Vector3.new(321.16299438477, 5, -0.57016086578369), true)
+repeat wait() until plr.leaderstats.Cash.Value >= 250
+place(4, Vector3.new(321.064453125, 5, -3.1564235687256), true)
+repeat wait() until plr.leaderstats.Cash.Value >= 350
+place(5, Vector3.new(318.65676879883, 5, -2.3422403335571), true)
+repeat wait() until plr.leaderstats.Cash.Value >= 250
+place(3, Vector3.new(329.51177978516, 5, 4.5865797996521), true)
+upgrade("Temp4", 5)
+repeat wait() until plr.leaderstats.Cash.Value >= 250
+place(3, Vector3.new(328.69970703125, 5, 1.8529241085052), true)
+upgrade("Temp5", 5)
+repeat wait() until plr.leaderstats.Cash.Value >= 250
+place(3, Vector3.new(330.59753417969, 5, 2.8686983585358), true)
+upgrade("Temp6", 5)
+repeat wait() until plr.leaderstats.Cash.Value >= 250
+place(3, Vector3.new(329.12188720703, 5, -0.20826053619385), true)
+upgrade("Temp7", 5)
+repeat wait() until plr.leaderstats.Cash.Value >= 250
+place(3, Vector3.new(330.99765014648, 5, -1.0887107849121), true)
+upgrade("Temp8", 5)
+upgrade("Temp1", 4)
+repeat wait() until plr.leaderstats.Cash.Value >= 350
+place(6, Vector3.new(325.36730957031, 5, 7.7513790130615), true)
+upgrade("Temp6", 3)
+repeat wait() until plr.leaderstats.Cash.Value >= 700
+place(2, Vector3.new(322.34490966797, 5, 7.319787979126), true)
+upgrade("Temp7", 4)
+repeat wait() until plr.leaderstats.Cash.Value >= 700
+place(1, Vector3.new(317.58697509766, 5, -4.0168046951294), true)
+upgrade("Temp8", 5)
+repeat wait() until plr.leaderstats.Cash.Value >= 700
+place(1, Vector3.new(313.94250488281, 5, -1.3657493591309), true)
+upgrade("Temp9", 4)
+repeat wait() until plr.leaderstats.Cash.Value >= 700
+place(1, Vector3.new(314.4787902832, 5, -3.9207153320313), true)
+upgrade("Temp10", 4)
+repeat wait() until plr.leaderstats.Cash.Value >= 350
+place(6, Vector3.new(317.41131591797, 5, 7.5246210098267), true)
+upgrade("Temp11", 3)

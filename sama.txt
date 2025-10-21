@@ -1,0 +1,11 @@
+local P = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+
+repeat wait() until P.LocalPlayer repeat wait() until P.LocalPlayer.Character repeat wait() until P.LocalPlayer.Character.HumanoidRootPart
+
+if game.PlaceId == 5902977746 and workspace:FindFirstChild("Map") then
+    RS.Modules.GlobalInit.RemoteEvents:WaitForChild("PlayerReadyForNextWave")
+    while wait() do
+        RS.Modules.GlobalInit.RemoteEvents.PlayerReadyForNextWave:FireServer()
+    end
+end

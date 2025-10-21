@@ -1,0 +1,60 @@
+local PS = game.Players
+repeat wait() until PS.LocalPlayer repeat wait() until PS.LocalPlayer.Character repeat wait() until PS.LocalPlayer.Character.HumanoidRootPart
+repeat wait() until PS.LocalPlayer:FindFirstChild("leaderstats")
+local plr = PS.LocalPlayer
+local connection
+
+local awal = #game:GetService("Workspace").EntityModels.Towers:GetChildren()
+local mark = 0
+
+game:GetService("Workspace").EntityModels.Towers.ChildAdded:Connect(function(unit)
+unitbrpa = unitbrpa + 1
+local tmb = Instance.new("IntValue")
+tmb.Name = "Keberapa"
+tmb.Parent = unit
+tmb.Value = unitbrpa
+tambah = true
+warn("tambah ".. unit.Name)
+end)
+
+local function upgrade(Special)
+	for i,v in pairs(game:GetService("Workspace").EntityModels.Towers:GetChildren()) do
+	repeat wait() until v.Head and v.Head:FindFirstChild("TowerGui")
+		if v.Keberapa.Value == Special then
+		repeat wait()
+		game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerUpgradeTower:FireServer(v.Name)
+		until v.Head.TowerGui.Stars["5"].Visible == true
+end
+end
+end
+
+
+local function spawn(id, pos)
+repeat wait() 
+local args = {
+    [1] = id,
+    [2] = pos,
+    [3] = 0
+}
+
+game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerPlaceTower:FireServer(unpack(args))
+wait(2)
+until tambah == true
+tambah = false
+end
+
+
+spawn("80755200:50349", CFrame.new(-997.2137451171875, 4, 876.1890258789062))
+upgrade(1)
+spawn("80755200:50349", CFrame.new(-1001.921630859375, 4, 876.6339111328125))
+upgrade(2)
+spawn("80755200:54445", CFrame.new(-1014.2632446289062, 4, 886.9204711914062))
+upgrade(3)
+spawn("80755200:54445", CFrame.new(-1009.4584350585938, 4, 887.0279541015625))
+upgrade(4)
+spawn("80755200:54445", CFrame.new(-1014.9865112304688, 4, 879.4095458984375))
+upgrade(5)
+spawn("80755200:54445", CFrame.new(-1010.9805297851562, 4, 879.900634765625))
+upgrade(6)
+spawn("80755200:45574", CFrame.new(-1007.7546997070312, 4, 880.0136108398438))
+upgrade(7)

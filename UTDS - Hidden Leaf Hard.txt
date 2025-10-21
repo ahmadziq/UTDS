@@ -1,0 +1,125 @@
+getgenv().Map = "HiddenLeafVillage" -- City, Subzero, Jungle, Military, Japan, Castle, Space, Asgard, Atlantis, Dark Dimension, Marineford, Trost District, Planet Namek, Kamii University
+getgenv().Difficulty = "Normal" -- Easy, Normal, Hard, Insane
+
+local RS = game:GetService("ReplicatedStorage")
+local PS = game:GetService("Players")
+repeat wait() until PS.LocalPlayer repeat wait() until PS.LocalPlayer.Character repeat wait() until PS.LocalPlayer.Character.HumanoidRootPart
+repeat wait() until PS.LocalPlayer:FindFirstChild("leaderstats")
+local plr = PS.LocalPlayer
+local HRP = PS.LocalPlayer.Character.HumanoidRootPart
+
+local VirtualUser=game:service'VirtualUser'
+game:service'Players'.LocalPlayer.Idled:connect(function()
+VirtualUser:CaptureController()
+VirtualUser:ClickButton2(Vector2.new())
+end)
+
+
+if game.PlaceId == 5902977746 and not workspace:FindFirstChild("Map") then
+   local RE = RS.Modules.GlobalInit.RemoteEvents
+   for _,v in pairs(workspace.Lobby.ClassicPartyTeleporters:GetDescendants()) do
+       if v:IsA("TextLabel") and v.Name == "Status" and v.Text == "0 Players" then
+           HRP.CFrame = v.Parent.Parent.CFrame
+wait(1)
+           RE.PlayerSelectedMap:FireServer(Map)
+           wait(.8)
+           RE.PlayerQuickstartTeleport:FireServer()
+           wait(3/2)
+       end
+   end
+elseif game.PlaceId == 5902977746 and workspace:FindFirstChild("Map") then
+repeat wait() until game:IsLoaded()
+   local RE = RS.Modules.GlobalInit.RemoteEvents
+   local NE = RS.GenericModules.Service.Network
+   NE:WaitForChild("PlayerVoteForDifficulty")
+   NE.PlayerVoteForDifficulty:FireServer(Difficulty)
+local PS = game.Players
+repeat wait() until PS.LocalPlayer repeat wait() until PS.LocalPlayer.Character repeat wait() until PS.LocalPlayer.Character.HumanoidRootPart
+repeat wait() until PS.LocalPlayer:FindFirstChild("leaderstats")
+local plr = PS.LocalPlayer
+local connection
+
+local awal = #game:GetService("Workspace").EntityModels.Towers:GetChildren()
+local mark = 0
+
+local function upgrade(Special, Level)
+	for i,v in pairs(game:GetService("Workspace").EntityModels.Towers:GetChildren()) do
+	repeat wait() until v.Head and v.Head:FindFirstChild("TowerGui")
+		if v:FindFirstChild(Special) and v.Head.TowerGui.Stars[Level].Visible == false then
+		repeat wait()
+		game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerUpgradeTower:FireServer(v.Name)
+		until v.Head.TowerGui.Stars[Level].Visible == true
+end
+end
+end
+
+local function place(Slot, Location, Temp, Price)
+	awal = awal + 1
+repeat wait() until plr.leaderstats.Cash.Value >= Price
+    if Temp == true then
+    connection = game:GetService("Workspace").EntityModels.Towers.ChildAdded:Connect(function(child)
+		mark = mark + 1
+	local tanda = Instance.new("StringValue")
+	tanda.Name = "Temp".. mark
+	tanda.Parent = child
+end)
+end
+	game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerPlaceTower:FireServer(Slot, Location)
+	repeat wait() until #game:GetService("Workspace").EntityModels.Towers:GetChildren() == awal
+	connection:Disconnect()
+end
+
+local function sell(Special)
+awal = awal - 1
+    for i,v in pairs(game:GetService("Workspace").EntityModels.Towers:GetChildren()) do
+        if v:FindFirstChild(Special) then
+game:GetService("ReplicatedStorage").GenericModules.Service.Network.PlayerSellTower:FireServer(v.Name)
+end
+end
+end
+
+local function utama(Special, Target)
+	for i,v in pairs(game:GetService("Workspace").EntityModels.Towers:GetChildren()) do
+        if v:FindFirstChild(Special) then
+game:GetService("ReplicatedStorage").Modules.GlobalInit.RemoteEvents.PlayerSetTowerTargetMode:FireServer(v.Name, Target)
+	end
+end
+end
+
+
+place(6, Vector3.new(-3022.36182, -69.6280823, 54.7742004),true, 350)
+place(4, Vector3.new(-3020.89746, -69.6280823, 52.7430038),true, 250)
+place(6, Vector3.new(-3023.1416, -69.6280823, 33.2719955),true, 350)
+place(4, Vector3.new(-3022.40283, -69.6280823, 30.7679367),true, 250)
+place(2, Vector3.new(-3017.25439, -69.0780945, 50.6852226),true, 700)
+place(3, Vector3.new(-3013.1687, -69.6280823, 47.2141953),true, 250)
+upgrade("Temp6", 5)
+place(3, Vector3.new(-3012.36768, -69.6280823, 49.1813431),true, 250)
+upgrade("Temp7", 5)
+place(3, Vector3.new(-3016.43115, -69.6280823, 45.6336975),true, 250)
+upgrade("Temp8", 5)
+place(3, Vector3.new(-3015.06274, -69.6280823, 48.6767197),true, 250)
+upgrade("Temp9", 5)
+place(3, Vector3.new(-3017.57813, -69.6280823, 47.4705963),true, 250)
+upgrade("Temp10", 5)
+place(2, Vector3.new(-3013.9397, -69.0780945, 53.2014503),true, 700)
+upgrade("Temp11", 4)
+upgrade("Temp5", 4)
+sell("Temp3")
+sell("Temp4")
+place(6, Vector3.new(-3019.42163, -69.6280823, 55.7282944),true, 350)
+place(4, Vector3.new(-3010.02588, -69.6280823, 56.919075),true, 250)
+place(5, Vector3.new(-3014.62158, -69.6280823, 51.1857414),true, 5500)
+place(6, Vector3.new(-3007.14063, -69.6280823, 57.0514526),true, 350)
+upgrade("Temp15", 5)
+upgrade("Temp13", 5)
+upgrade("Temp12", 5)
+upgrade("Temp1", 5)
+place(1, Vector3.new(-3009.99243, -69.6280823, 51.6040459),true, 700)
+upgrade("Temp16", 5)
+place(1, Vector3.new(-3014.35278, -69.6280823, 56.6755028),true, 700)
+upgrade("Temp17", 5)
+place(1, Vector3.new(-3017.15967, -69.6280823, 54.860714),true, 700)
+upgrade("Temp18", 5)
+upgrade("Temp2", 5)
+end
